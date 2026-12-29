@@ -7,8 +7,9 @@ us the program it hands out next, a password stealer. We call it NOX because
 the report it writes about each PC starts with "NOX NOX NOX".
 
 NOX takes saved passwords, browser cookies, crypto wallets, cloud and SSH keys,
-and the logins of AI tools such as Claude and Gemini. We found no public report
-on it as of December 29, 2026.
+and the logins of AI tools such as Claude and Gemini. The campaign and its
+"Nox" panel were reported on December 7, 2026. We found no public analysis of
+the stealer as of December 29, 2026. It isn't NOX STEALER, now called BOMBAY.
 
 Read the report: [NOX stealer report](nox-stealer-report.pdf) (PDF, 25 pages).
 
