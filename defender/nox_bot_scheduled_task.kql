@@ -1,0 +1,9 @@
+// The bot's scheduled task
+DeviceEvents
+| where Timestamp > ago(30d)
+| where ActionType == "ScheduledTaskCreated"
+| extend TaskName = tostring(parse_json(AdditionalFields).TaskName)
+| where TaskName contains "RuntimeService-"
+  or TaskName contains "noxconnecp"
+| project Timestamp, DeviceName, TaskName, InitiatingProcessFileName,
+  InitiatingProcessFolderPath

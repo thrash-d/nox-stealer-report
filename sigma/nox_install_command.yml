@@ -1,0 +1,29 @@
+title: PowerShell Download Piped to a Split IEX
+id: 0287616b-55ad-45e6-abe4-c1dd8db0a7d1
+status: experimental
+description: Detects the command on the fake GitHub pages, which downloads a script and runs it through iex split into three letters
+references:
+    - https://github.com/thrash-d/nox-stealer-report
+author: Thrash'd
+date: 2026-12-29
+tags:
+    - attack.execution
+    - attack.t1059.001
+    - attack.t1204.004
+logsource:
+    product: windows
+    category: ps_script
+    definition: 'Requires PowerShell Script Block Logging'
+detection:
+    selection_download:
+        ScriptBlockText|contains:
+            - 'irm '
+            - 'Invoke-RestMethod'
+    selection_iex:
+        ScriptBlockText|contains:
+            - "'i'+'e'+'x'"
+            - "'i' + 'e' + 'x'"
+    condition: all of selection_*
+falsepositives:
+    - Unknown
+level: high

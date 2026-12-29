@@ -1,0 +1,22 @@
+title: NOX Stealer Locked File Copy
+id: 345c9fba-3732-4813-9287-34f4074581d8
+status: experimental
+description: Detects the temporary files NOX makes when it tests ways to read a locked browser file
+references:
+    - https://github.com/thrash-d/nox-stealer-report
+author: Thrash'd
+date: 2026-12-29
+tags:
+    - attack.credential-access
+    - attack.t1555.003
+    - attack.t1539
+logsource:
+    category: file_event
+    product: windows
+detection:
+    selection:
+        TargetFilename|contains: '\~grabber-'
+    condition: selection
+falsepositives:
+    - Unknown
+level: high

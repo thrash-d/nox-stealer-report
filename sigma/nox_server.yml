@@ -1,0 +1,22 @@
+title: NOX Stealer or Bot Server Contact
+id: 6bf0f8c0-88a3-4c46-9338-9a39adcfa32d
+status: experimental
+description: Detects web traffic to the server that NOX and its bot use
+references:
+    - https://github.com/thrash-d/nox-stealer-report
+author: Thrash'd
+date: 2026-12-29
+tags:
+    - attack.command-and-control
+    - attack.exfiltration
+    - attack.t1071.001
+    - attack.t1041
+logsource:
+    category: proxy
+detection:
+    selection:
+        cs-host: 'eu-srv01.xyz'
+    condition: selection
+falsepositives:
+    - Unlikely
+level: critical

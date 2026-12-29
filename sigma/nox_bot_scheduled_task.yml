@@ -1,0 +1,29 @@
+title: NOX Bot Scheduled Task
+id: 93b60a68-b983-4ae9-9a55-d0a50c9f7306
+status: experimental
+description: Detects the scheduled task that starts the NOX bot at sign-in, under its current or older name
+references:
+    - https://github.com/thrash-d/nox-stealer-report
+    - https://www.air.security/blog-posts/the-naughty-list
+author: Thrash'd
+date: 2026-12-29
+tags:
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.execution
+    - attack.t1053.005
+logsource:
+    product: windows
+    service: security
+    definition: 'Requires the audit policy Object Access > Audit Other Object Access Events'
+detection:
+    selection_event:
+        EventID: 4698
+    selection_current:
+        TaskName|re: '\\RuntimeService-[^\\]{8}$'
+    selection_older:
+        TaskName|endswith: '\noxconnecp'
+    condition: selection_event and (selection_current or selection_older)
+falsepositives:
+    - Unlikely
+level: high

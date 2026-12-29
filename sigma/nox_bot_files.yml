@@ -1,0 +1,27 @@
+title: NOX Bot Files in SysCache
+id: 8b12a239-b64b-497c-8c61-ef0f8d659fe0
+status: experimental
+description: Detects the install script or the bot writing the bot's program or log to the SysCache folder
+references:
+    - https://github.com/thrash-d/nox-stealer-report
+    - https://www.air.security/blog-posts/the-naughty-list
+author: Thrash'd
+date: 2026-12-29
+tags:
+    - attack.command-and-control
+    - attack.t1105
+logsource:
+    category: file_event
+    product: windows
+detection:
+    selection_folder:
+        TargetFilename|contains: '\AppData\Local\SysCache\'
+    selection_name:
+        - TargetFilename|endswith:
+            - '\cmmd.exe'
+            - '\svc.log'
+        - TargetFilename|re: '\\svc-[^\\]{8}\.exe$'
+    condition: all of selection_*
+falsepositives:
+    - Unlikely
+level: critical

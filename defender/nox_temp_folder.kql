@@ -1,0 +1,6 @@
+// Files staged by NOX
+DeviceFileEvents
+| where Timestamp > ago(30d)
+| where FolderPath contains "~DF3C9A71.tmp"
+| project Timestamp, DeviceName, FolderPath, InitiatingProcessFileName,
+  InitiatingProcessSHA1

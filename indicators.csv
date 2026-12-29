@@ -1,0 +1,21 @@
+type,value,description
+sha256,1f91e664babc597fdb365df4ebe3b0d888d59ca877d41fc79d391b76639d85d0,"NOX, as delivered"
+sha256,b65b982ebed1cbc5193ca1ee4f173c81902edd7e204d1d59d8f80afb71cfa1ab,"NOX, unpacked. Not written to disk"
+sha256,d22038f0ed000c6c6b6f36f2c89e9159b5ef328ff3b455f443849779448cac78,NOX browser key helper
+sha256,f703f09648e0419755d2df2e27a66a0bf8b957b38e795395e977a086dc7a9fda,"abe_inject.dll, carried inside NOX"
+sha256,9ede11fd3b224a1ea2e1e9ea1b78b1a2a8af5134b964acd22e61b99c72486a49,"cookie_live.dll, carried inside NOX"
+sha256,c3b5e5bbf1d845649f7d71cc053ea844167c002d0395cc3a3b4e24f19972c0b3,"Bot 1.0.6, as delivered"
+sha256,ecce17b06846b9856ad35f0afc3ada427938d2fcd0e23934075b3f0e57949b1f,"Bot 1.0.6, unpacked"
+imphash,c69448a625b39f2595879780df0ed7ca,Loader shared by NOX and the bot
+domain,eu-srv01[.]xyz,Server for NOX and the bot
+domain,software-installer[.]cc,Serves the install script and the bot
+url_path,/getlog,NOX upload
+url_path,/ip,NOX looks up the PC's public address
+url_path,/b/hello,Bot check-in
+url_path,/b/poll,Bot asks for orders
+http_header,X-Delivery-Key,On every NOX upload. Needs HTTPS inspection
+file_path,%TEMP%\~DF3C9A71.tmp,NOX keeps stolen files here before the upload
+file_path,%LOCALAPPDATA%\SysCache,"Bot folder, holds cmmd.exe, svc-*.exe, and svc.log"
+file_name,~grabber-*,NOX tests ways to read a locked file
+scheduled_task,RuntimeService-<8 characters>,Starts the bot at sign-in
+scheduled_task,noxconnecp,Older version of the bot

@@ -1,0 +1,21 @@
+title: NOX Stealer Temporary Folder
+id: 66827fdd-587e-4d59-9c2e-73e86262b40d
+status: experimental
+description: Detects files written to the hidden folder where NOX keeps stolen data before it uploads it
+references:
+    - https://github.com/thrash-d/nox-stealer-report
+author: Thrash'd
+date: 2026-12-29
+tags:
+    - attack.collection
+    - attack.t1074.001
+logsource:
+    category: file_event
+    product: windows
+detection:
+    selection:
+        TargetFilename|contains: '\~DF3C9A71.tmp\'
+    condition: selection
+falsepositives:
+    - Unlikely
+level: critical

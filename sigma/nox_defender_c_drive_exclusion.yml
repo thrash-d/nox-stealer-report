@@ -1,0 +1,24 @@
+title: Defender Exclusion for the Whole C Drive
+id: a66dfa40-1abb-4afb-861e-54ad102fc135
+status: experimental
+description: Detects Microsoft Defender being told to skip all of C, which the NOX install script does when it runs as administrator
+references:
+    - https://github.com/thrash-d/nox-stealer-report
+author: Thrash'd
+date: 2026-12-29
+tags:
+    - attack.defense-impairment
+    - attack.t1685
+logsource:
+    product: windows
+    category: registry_set
+detection:
+    selection:
+        TargetObject|contains: '\Windows Defender\Exclusions\Paths\'
+        TargetObject|endswith:
+            - '\C:'
+            - '\C:\'
+    condition: selection
+falsepositives:
+    - Administrators who exclude the whole drive
+level: high
